@@ -1,5 +1,5 @@
 # Dockerfile for 東海道新幹線なんちゃって運行シミュレーター
-# Copyright (C) N.Togashi 2021-2023
+# Copyright (C) N.Togashi 2021-2026
 # build: docker build -t shinkansen-simulator:latest .
 # run: docker run -d --name shinkansen-simulator -p 80:8080 \
 #             --mount type=bind,src=${HOME}/timetable/cache,dst=/app/shinkansen_simulator/timetable/cache \
@@ -9,9 +9,9 @@
 #             shinkansen-simulator
 # timetable: docker exec shinkansen-simulator /app/shinkansen_simulator/timetable/get.sh
 # base image
-FROM   python:3.10-slim
+FROM   python:3.14-slim
 # MAINTAINER togashigg <KGG03575@nifty.com>
-LABEL  maintainer="togashigg <KGG03575@nifty.com>"
+LABEL  MAINTAINER="togashigg <KGG03575@nifty.com>"
 RUN    apt-get update && apt-get -y upgrade \
     && apt-get clean
 # タイムゾーン設定
@@ -59,5 +59,5 @@ RUN    mkdir /app/static \
     && cp -pr /app/shinkansen_simulator/static /app/
 # Djangoを常駐化
 SHELL ["/bin/bash", "-c"]
-ENTRYPOINT python3 manage.py runserver 0.0.0.0:8080 --insecure
+ENTRYPOINT ["/usr/local/bin/python3", "manage.py", "runserver", "0.0.0.0:8080", "--insecure"]
 EXPOSE 8080
